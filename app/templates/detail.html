@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Ticket Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 text-white p-4 shadow">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">
+                Ticket Details
+            </h1>
+
+            <a href="/"
+               class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-100">
+               Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded-xl shadow">
+
+        <!-- Ticket Information -->
+        <div id="ticketInfo" class="mb-6">
+            Loading...
+        </div>
+
+        <!-- Update Section -->
+        <h2 class="text-lg font-semibold mb-3 text-gray-700">
+            Update Ticket Status
+        </h2>
+
+        <!-- Status Dropdown -->
+        <select
+            id="status"
+            class="w-full border p-3 rounded mb-4"
+        >
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+        </select>
+
+        <!-- Update Button -->
+        <button
+            onclick="updateTicket()"
+            class="w-full bg-green-600 text-white py-3 rounded hover:bg-green-700"
+        >
+            Update Ticket
+        </button>
+
+        <!-- Success Message -->
+        <div
+            id="message"
+            class="mt-4 text-green-600 font-medium"
+        ></div>
+
+    </div>
+
+<script>
+const ticketId =
+    window.location.pathname
+    .split("/")
+    .pop();
+
+async function loadTicket() {
+
+    const response =
+        await fetch(
+            "/api/tickets/" + ticketId
+        );
+
+    const ticket =
+        await response.json();
+
+    document.getElementById(
+        "ticketInfo"
+    ).innerHTML = `
+        <h2 class="text-2xl font-bold text-blue-600 mb-4">
+            ${ticket.subject}
+        </h2>
+
+        <div class="space-y-3 text-gray-700">
+
+            <p>
+                <b>DB ID:</b>
+                ${ticket.id}
+            </p>
+
+            <p>
+                <b>Ticket ID:</b>
+                ${ticket.ticket_id}
+            </p>
+
+            <p>
+                <b>Customer Name:</b>
+                ${ticket.customer_name}
+            </p>
+
+            <p>
+                <b>Customer Email:</b>
+                ${ticket.customer_email}
+            </p>
+
+            <p>
+                <b>Description:</b>
+                ${ticket.description}
+            </p>
+
+            <p>
+                <b>Status:</b>
+                ${ticket.status}
+            </p>
+
+            <p>
+                <b>Created At:</b>
+                ${ticket.created_at}
+            </p>
+
+            <p>
+                <b>Updated At:</b>
+                ${ticket.updated_at}
+            </p>
+
+        </div>
+    `;
+
+    document.getElementById(
+        "status"
+    ).value =
+        ticket.status;
+}
+
+async function updateTicket() {
+
+    const data = {
+        status:
+            document.getElementById(
+                "status"
+            ).value
+    };
+
+    await fetch(
+        "/api/tickets/" + ticketId,
+        {
+            method: "PUT",
+
+            headers: {
+                "Content-Type":
+                    "application/json"
+            },
+
+            body:
+                JSON.stringify(data)
+        }
+    );
+
+    document.getElementById(
+        "message"
+    ).innerHTML =
+        "Ticket updated successfully!";
+
+    loadTicket();
+}
+
+loadTicket();
+</script>
+
+</body>
+</html>

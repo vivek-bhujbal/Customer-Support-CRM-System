@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Create Ticket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<!-- Navbar -->
+<nav class="bg-blue-600 text-white p-4 shadow">
+    <div class="max-w-4xl mx-auto flex justify-between">
+        <h1 class="text-2xl font-bold">
+            Create Ticket
+        </h1>
+
+        <a href="/"
+           class="bg-white text-blue-600 px-4 py-2 rounded">
+           Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="max-w-2xl mx-auto mt-8 bg-white shadow rounded p-6">
+
+    <form id="ticketForm" class="space-y-4">
+
+        <input
+            type="text"
+            id="customer_name"
+            placeholder="Customer Name"
+            required
+            class="w-full border p-3 rounded"
+        />
+
+        <input
+            type="email"
+            id="customer_email"
+            placeholder="Customer Email"
+            required
+            class="w-full border p-3 rounded"
+        />
+
+        <input
+            type="text"
+            id="subject"
+            placeholder="Issue Title"
+            required
+            class="w-full border p-3 rounded"
+        />
+
+        <textarea
+            id="description"
+            rows="5"
+            placeholder="Issue Description"
+            required
+            class="w-full border p-3 rounded"
+        ></textarea>
+
+        <button
+            type="submit"
+            class="w-full bg-blue-600 text-white py-3 rounded hover:bg-blue-700"
+        >
+            Create Ticket
+        </button>
+
+    </form>
+
+    <div id="result" class="mt-4 text-green-600"></div>
+</div>
+
+<script>
+document
+.getElementById("ticketForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = {
+        customer_name: document.getElementById("customer_name").value,
+        customer_email: document.getElementById("customer_email").value,
+        subject: document.getElementById("subject").value,
+        description: document.getElementById("description").value
+    };
+
+    const response = await fetch("/api/tickets",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "Ticket created! Redirecting...";
+
+    setTimeout(()=>{
+        window.location.href = "/";
+    },1500);
+});
+</script>
+
+</body>
+</html>

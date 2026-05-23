@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Support CRM Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<!-- Navbar -->
+<nav class="bg-blue-600 text-white p-4 shadow">
+    <div class="max-w-6xl mx-auto flex justify-between">
+        <h1 class="text-2xl font-bold">
+            Support CRM
+        </h1>
+
+        <a href="/create"
+           class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-100">
+            + New Ticket
+        </a>
+    </div>
+</nav>
+
+<!-- Main -->
+<div class="max-w-6xl mx-auto p-6">
+
+    <h2 class="text-2xl font-semibold mb-4">
+        All Support Tickets
+    </h2>
+
+    <!-- Search -->
+    <input
+        id="search"
+        placeholder="Search tickets..."
+        class="w-full border p-3 rounded shadow-sm mb-6"
+        onkeyup="loadTickets()"
+    />
+
+    <!-- Ticket List -->
+<div
+    id="tickets"
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+></div>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
